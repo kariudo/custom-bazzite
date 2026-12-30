@@ -25,6 +25,7 @@ dnf5 install -y \
     libgda-sqlite \
     tigervnc-server-minimal \
     xfce4-panel \
+    xfce4-session \
     xfce4-settings \
     xfdesktop \
     xfwm4 \
