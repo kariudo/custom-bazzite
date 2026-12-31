@@ -10,9 +10,16 @@ dnf5 -y copr enable che/nerd-fonts
 dnf5 -y copr enable scottames/ghostty
 dnf5 -y copr enable ycollet/audinux
 
-### Install limusic local RPM (GitHub release asset, pinned version)
+### Install limusic from the latest GitHub release asset (x86_64 RPM)
 dnf5 install -y mpv-libs
-dnf5 install -y /ctx/build_files/rpms/limusic-2.0.1-1.x86_64.rpm
+LIMUSIC_URL=$(curl -fsSL https://api.github.com/repos/SimoHypers/limusic/releases/latest \
+    | grep -oE '"browser_download_url": *"[^"]*x86_64\.rpm"' \
+    | cut -d'"' -f4)
+[ -n "$LIMUSIC_URL" ] || { echo "ERROR: no x86_64.rpm asset on latest limusic release" >&2; exit 1; }
+echo "Installing limusic from ${LIMUSIC_URL}"
+curl -fsSL -o /tmp/limusic.rpm "$LIMUSIC_URL"
+dnf5 install -y /tmp/limusic.rpm
+rm -f /tmp/limusic.rpm
 
 ### Install layered packages (from rpm-ostree requested-packages)
 dnf5 install -y \
