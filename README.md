@@ -16,8 +16,9 @@ Everything here is on top of what the base image already ships.
 
 | Group | Packages |
 | --- | --- |
-| Xfce components | `xfce4-panel`, `xfce4-session`, `xfce4-settings`, `xfdesktop`, `xfwm4` |
-| VNC and X11 support | `tigervnc-server-minimal`, `dbus-x11`, `xorg-x11-xauth` |
+| Xfce components | `xfce4-panel`, `xfce4-session`, `xfce4-settings`, `xfce4-terminal`, `xfdesktop`, `xfwm4` |
+| VNC and X11 support | `tigervnc-server`, `tigervnc-server-minimal`, `dbus-x11`, `xorg-x11-xauth`, `xdpyinfo`, `xsetroot` |
+| Fonts | `dejavu-sans-fonts` |
 | Tools | `ghostty`, `gh`, `iwd` |
 | Libraries | `libayatana-appindicator-gtk3`, `libgda`, `libgda-sqlite`, `mpv-libs` |
 | Music | [limusic](https://github.com/SimoHypers/limusic), the latest GitHub release at build time |

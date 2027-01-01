@@ -24,19 +24,24 @@ rm -f /tmp/limusic.rpm
 ### Install layered packages (from rpm-ostree requested-packages)
 dnf5 install -y \
     dbus-x11 \
+    dejavu-sans-fonts \
     gh \
     ghostty \
     iwd \
     libayatana-appindicator-gtk3 \
     libgda \
     libgda-sqlite \
+    tigervnc-server \
     tigervnc-server-minimal \
+    xdpyinfo \
     xfce4-panel \
     xfce4-session \
     xfce4-settings \
+    xfce4-terminal \
     xfdesktop \
     xfwm4 \
-    xorg-x11-xauth
+    xorg-x11-xauth \
+    xsetroot
 
 ### Disable COPRs so they don't end up enabled on the final image
 dnf5 -y copr disable che/nerd-fonts
