@@ -10,18 +10,12 @@ dnf5 -y copr enable che/nerd-fonts
 dnf5 -y copr enable scottames/ghostty
 dnf5 -y copr enable ycollet/audinux
 
-### Install limusic from the latest GitHub release asset (x86_64 RPM)
+### Install limusic: latest release asset, resolved without api.github.com (blocked on runners)
 dnf5 install -y mpv-libs
-# api.github.com is intermittently unreachable/rate-limited from the runner; retry a few times
-LIMUSIC_URL=""
-for i in 1 2 3 4 5; do
-    LIMUSIC_URL=$(curl -fsSL --retry 3 https://api.github.com/repos/SimoHypers/limusic/releases/latest \
-        | grep -oE '"browser_download_url": *"[^"]*x86_64\.rpm"' \
-        | cut -d'"' -f4) && [ -n "$LIMUSIC_URL" ] && break
-    echo "limusic release lookup attempt $i failed, retrying..." >&2
-    sleep 15
-done
-[ -n "$LIMUSIC_URL" ] || { echo "ERROR: no x86_64.rpm asset on latest limusic release" >&2; exit 1; }
+LIMUSIC_TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
+    https://github.com/SimoHypers/limusic/releases/latest | grep -oE 'tag/[^/]+$' | cut -d/ -f2)
+[ -n "$LIMUSIC_TAG" ] || { echo "ERROR: could not resolve latest limusic release tag" >&2; exit 1; }
+LIMUSIC_URL="https://github.com/SimoHypers/limusic/releases/download/${LIMUSIC_TAG}/limusic-${LIMUSIC_TAG#v}-1.x86_64.rpm"
 echo "Installing limusic from ${LIMUSIC_URL}"
 curl -fsSL -o /tmp/limusic.rpm "$LIMUSIC_URL"
 dnf5 install -y /tmp/limusic.rpm
