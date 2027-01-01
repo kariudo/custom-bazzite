@@ -6,6 +6,7 @@ A personal [bootc](https://github.com/bootc-dev/bootc) image: [Bazzite DX](https
 
 - **Image:** `ghcr.io/kariudo/custom-bazzite:latest`
 - **Base:** `ghcr.io/ublue-os/bazzite-dx-gnome:stable`
+- **Testing image:** `ghcr.io/kariudo/custom-bazzite:testing`, the same additions on the `testing` base
 - **Built from:** the [Universal Blue image template](https://github.com/ublue-os/image-template)
 
 # What's Added
@@ -59,13 +60,21 @@ Then reboot. To go back to the previous deployment, run `sudo bootc rollback` an
 
 | Tag | Points to |
 | --- | --- |
-| `latest` | The newest build |
-| `latest-YYYYMMDD`, `YYYYMMDD` | The newest build from that date |
-| `latest-<commit>`, `YYYYMMDD-<commit>` | A build of a specific commit |
+| `latest` | The newest build on the `stable` base |
+| `testing` | The newest build on the `testing` base |
+| `latest-YYYYMMDD`, `YYYYMMDD` | The newest `latest` build from that date |
+| `latest-<commit>`, `YYYYMMDD-<commit>` | A `latest` build of a specific commit |
+| `testing-YYYYMMDD`, `testing-<commit>` | The same for `testing` builds |
 
 ## Verifying the Signature
 
-Images are signed with [cosign](https://docs.sigstore.dev/cosign/). From a clone of this repository:
+Images are signed with [cosign](https://docs.sigstore.dev/cosign/). The image includes its own public key and a policy requiring a valid signature, so once you are running it, you can turn on verified updates:
+
+```bash
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/kariudo/custom-bazzite:latest
+```
+
+To check an image by hand, from a clone of this repository:
 
 ```bash
 cosign verify --key cosign.pub ghcr.io/kariudo/custom-bazzite:latest
@@ -73,7 +82,7 @@ cosign verify --key cosign.pub ghcr.io/kariudo/custom-bazzite:latest
 
 # How It's Built
 
-[`build.yml`](./.github/workflows/build.yml) builds, rechunks, publishes and signs the image on every push to `master` and daily at 10:05 UTC. Pushes that only change the README are skipped. Pull requests are built but not published.
+[`build.yml`](./.github/workflows/build.yml) builds, rechunks, publishes and signs both images on every push to `master` and daily at 10:05 UTC. Pushes that only change the README are skipped. Pull requests are built but not published.
 
 | File | Purpose |
 | --- | --- |

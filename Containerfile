@@ -1,10 +1,14 @@
+# Base image tag: stable, or testing for the testing image (set by `just build`)
+ARG BASE_TAG=stable
+
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
 COPY build_files /
 COPY system_files /system_files
+COPY cosign.pub /cosign.pub
 
 # Base Image
-FROM ghcr.io/ublue-os/bazzite-dx-gnome:stable
+FROM ghcr.io/ublue-os/bazzite-dx-gnome:${BASE_TAG}
 ## Other possible base images include:
 # FROM ghcr.io/ublue-os/bazzite:testing
 # FROM ghcr.io/ublue-os/aurora:stable

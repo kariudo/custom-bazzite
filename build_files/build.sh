@@ -5,6 +5,16 @@ set -ouex pipefail
 # Copy the contents of system_files/ of the git repo to /
 cp -avf "/ctx/system_files"/. /
 
+### Trust this image's signing key, so updates are verified against it
+install -Dm644 /ctx/cosign.pub /etc/pki/containers/custom-bazzite.pub
+jq '.transports.docker["ghcr.io/kariudo/custom-bazzite"] = [{
+        type: "sigstoreSigned",
+        keyPath: "/etc/pki/containers/custom-bazzite.pub",
+        signedIdentity: {type: "matchRepository"}
+    }]' /etc/containers/policy.json > /tmp/policy.json
+install -m644 /tmp/policy.json /etc/containers/policy.json
+rm -f /tmp/policy.json
+
 ### Enable COPRs used on the host system
 dnf5 -y copr enable che/nerd-fonts
 dnf5 -y copr enable scottames/ghostty

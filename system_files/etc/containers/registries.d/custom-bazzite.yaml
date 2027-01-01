@@ -1,0 +1,3 @@
+docker:
+  ghcr.io/kariudo/custom-bazzite:
+    use-sigstore-attachments: true
